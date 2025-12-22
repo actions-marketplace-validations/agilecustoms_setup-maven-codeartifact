@@ -37,6 +37,10 @@ inputs:
     description: 'Java distribution, use Temurin as it is pre-cached in ubuntu-latest'
     required: false
     default: 'temurin'
+  java-setup:
+    description: 'Setup Java using actions/setup-java. Set to false if Java is setup outside of this action'
+    required: false
+    default: 'true'
   java-version:
     description: 'Java version to use'
     required: false
@@ -84,12 +88,14 @@ runs:
     - name: Validate
       shell: bash
       run: |
+        # Validate inputs
         if [[ "${{ inputs.java-cache }}" != "maven" && "${{ inputs.java-cache }}" != "" ]]; then
           echo "Error: input 'java-cache' must be either 'maven' or an empty string." >&2
           exit 1
         fi
 
     - name: Setup Java
+      if: ${{ inputs.java-setup == 'true' }}
       uses: actions/setup-java@v5
       with:
         java-version: ${{ inputs.java-version }}
@@ -98,6 +104,7 @@ runs:
         cache-dependency-path: ${{ inputs.java-cache-dependency-path }}
 
     - name: Info
+      if: ${{ inputs.java-setup == 'true' }}
       shell: bash
       run: mvn -v
 
@@ -114,6 +121,7 @@ runs:
       id: codeartifact
       shell: bash
       run: |
+        # Generate CodeArtifact token and url
         TOKEN=`aws codeartifact get-authorization-token --domain ${{ inputs.aws-codeartifact-domain }} --query authorizationToken --output text`
         echo "::add-mask::$TOKEN"
         echo "TOKEN=$TOKEN" >> $GITHUB_OUTPUT
@@ -129,6 +137,7 @@ runs:
     - name: Generate Maven settings.xml
       shell: bash
       run: |
+        # Generate Maven settings.xml
         mkdir -p $HOME/.m2
         cat <<EOF > $HOME/.m2/settings.xml
         <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" 

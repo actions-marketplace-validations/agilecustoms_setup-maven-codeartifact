@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.1.0](https://github.com/agilecustoms/setup-maven-codeartifact/compare/v2.0.4...v2.1.0) (2025-12-22)
+
+### Features
+
+* ability to setup java outside ([407a452](https://github.com/agilecustoms/setup-maven-codeartifact/commit/407a452029f23bd71fff7aa79f74e8d0b113b079))
+
+
+## [2.0.4](https://github.com/agilecustoms/setup-maven-codeartifact/compare/v2.0.3...v2.0.4) (2025-12-21)
+
+### Miscellaneous
+
+* Validate step headline for debuggability ([4a116da](https://github.com/agilecustoms/setup-maven-codeartifact/commit/4a116dae7b7ed06a632a8ec87d026b928e80a001))
+
+
+## [2.0.3](https://github.com/agilecustoms/setup-maven-codeartifact/compare/v2.0.2...v2.0.3) (2025-12-21)
+
+### Miscellaneous
+
+* Add first line comment to display step name in GH workflow logs ([12eabc9](https://github.com/agilecustoms/setup-maven-codeartifact/commit/12eabc919bdffdef9fdc8fa2c53aeb50b33161cd))
+
+
 ## [2.0.2](https://github.com/agilecustoms/setup-maven-codeartifact/compare/v2.0.1...v2.0.2) (2025-11-04)
 
 ### Documentation
