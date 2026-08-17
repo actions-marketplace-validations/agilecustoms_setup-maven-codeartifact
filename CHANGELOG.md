@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.3.0](https://github.com/agilecustoms/setup-maven-codeartifact/compare/v2.2.0...v2.3.0) (2026-05-14)
+
+### Features
+
+* add validation that aws-codeartifact-repository is not empty ([8e118c6](https://github.com/agilecustoms/setup-maven-codeartifact/commit/8e118c6b17de59bda1acb023605042490ae664e5))
+
+
+## [2.2.0](https://github.com/agilecustoms/setup-maven-codeartifact/compare/v2.1.4...v2.2.0) (2026-03-17)
+
+### Features
+
+* upgrade downstream gh action to version that support Node 24 ([cf9d452](https://github.com/agilecustoms/setup-maven-codeartifact/commit/cf9d452acdd1ddc1a54cfc71ae96d179f10ce8a1))
+
+
 ## [2.1.4](https://github.com/agilecustoms/setup-maven-codeartifact/compare/v2.1.3...v2.1.4) (2026-02-09)
 
 ### Documentation

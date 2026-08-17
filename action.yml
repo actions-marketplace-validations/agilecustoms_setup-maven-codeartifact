@@ -89,6 +89,10 @@ runs:
       shell: bash
       run: |
         # Validate inputs
+        if [[ -z "${{ inputs.aws-codeartifact-repository }}" ]]; then
+          echo "Input 'aws-codeartifact-repository' must not be empty"
+          exit 1
+        fi
         if [[ "${{ inputs.java-cache }}" != "maven" && "${{ inputs.java-cache }}" != "" ]]; then
           echo "Error: input 'java-cache' must be either 'maven' or an empty string." >&2
           exit 1
@@ -107,7 +111,7 @@ runs:
     # as result we got env vars: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and AWS_SESSION_TOKEN
     - name: Login AWS
       if: ${{ inputs.aws-login == 'true' }}
-      uses: aws-actions/configure-aws-credentials@v5.1.0 # TODO: floating tag v5 is available, but updates must be controlled
+      uses: aws-actions/configure-aws-credentials@v6.0.0 # floating tag v6 is available, but updates must be controlled
       with:
         aws-region: ${{ inputs.aws-region }}
         role-to-assume: arn:aws:iam::${{ inputs.aws-account }}:role/${{ inputs.aws-role }}
