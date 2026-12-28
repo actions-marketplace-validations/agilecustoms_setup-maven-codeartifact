@@ -1,13 +1,15 @@
 <settings>
+    <!-- explicit activation (not activeByDefault): Maven 4 ignores activeByDefault profiles when resolving parents of multi-module projects -->
+    <activeProfiles>
+        <activeProfile>codeartifact</activeProfile>
+    </activeProfiles>
     <profiles>
         <profile>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
+            <id>codeartifact</id>
             <repositories>
                 <repository>
                     <id>central</id>
-                    <url>https://central.maven.org/maven2/</url>
+                    <url>https://repo.maven.apache.org/maven2/</url>
                 </repository>
                 <repository>
                     <id>mirror</id>
@@ -22,7 +24,7 @@
             <pluginRepositories>
                 <pluginRepository>
                     <id>central</id>
-                    <url>https://central.maven.org/maven2/</url>
+                    <url>https://repo.maven.apache.org/maven2/</url>
                 </pluginRepository>
                 <pluginRepository>
                     <id>mirror</id>
